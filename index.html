@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FMGE Quiz</title>
+<style>
+body{font-family:Arial;background:#eef4ff;padding:20px}
+main{max-width:500px;margin:auto;background:white;
+padding:24px;border-radius:18px}
+h1{color:#1261a0}
+button{display:block;width:100%;padding:15px;
+margin:10px 0;border:0;border-radius:10px;
+background:#1769aa;color:white;font-size:16px}
+</style>
+</head>
+<body>
+<main>
+<h1>FMGE Practice Quiz</h1>
+<p id="progress"></p>
+<h3 id="question"></h3>
+<div id="options"></div>
+<p id="result"></p>
+<button id="next" onclick="next()" hidden
+style="display:none">Next</button>
+</main>
+<script>
+const quiz=[
+["Which is the largest cranial nerve?",
+["Facial","Trigeminal","Vagus","Optic"],1,
+"The trigeminal nerve is cranial nerve V."],
+["Which vitamin is essential for blood clotting factor activation?",
+["Vitamin A","Vitamin C","Vitamin K","Vitamin E"],2,
+"Vitamin K supports activation of factors II, VII, IX and X."],
+["Which organ produces insulin?",
+["Liver","Pancreas","Kidney","Spleen"],1,
+"Insulin is produced by pancreatic beta cells."],
+["Which is the longest bone in the human body?",
+["Tibia","Humerus","Femur","Radius"],2,
+"The femur is the longest human bone."],
+["Which cell produces antibodies?",
+["Neutrophil","Platelet","Plasma cell","RBC"],2,
+"Plasma cells are differentiated B lymphocytes."]
+];
+let i=0,score=0;
+const el=id=>document.getElementById(id);
+function load(){
+el("progress").textContent=`Question ${i+1} of ${quiz.length}`;
+el("question").textContent=quiz[i][0];
+el("options").innerHTML="";
+el("result").textContent="";
+el("next").style.display="none";
+quiz[i][1].forEach((a,n)=>{
+let b=document.createElement("button");
+b.textContent=a;
+b.onclick=()=>{
+let correct=n===quiz[i][2];
+if(correct)score++;
+el("result").textContent=
+(correct?"✅ Correct! ":"❌ Incorrect. ")+quiz[i][3];
+document.querySelectorAll("#options button")
+.forEach((x,j)=>{
+x.disabled=true;
+if(j===quiz[i][2])x.style.background="green";
+else if(j===n)x.style.background="red";
+});
+el("next").hidden=false;
+el("next").style.display="block";
+};
+el("options").appendChild(b);
+});
+}
+function next(){
+i++;
+if(i<quiz.length)load();
+else{
+el("progress").textContent="Quiz completed";
+el("question").textContent=`Score: ${score}/${quiz.length}`;
+el("options").innerHTML="";
+el("result").textContent="";
+el("next").textContent="Try Again";
+el("next").onclick=()=>location.reload();
+}
+}
+load();
+</script>
+</body>
+</html>
